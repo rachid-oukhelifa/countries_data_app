@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des pays</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'countries/style.css' %}">
+</head>
+<body>
+    <nav>
+        <a href="/countries/">Pays</a>
+        <a href="/stats/"> Statistiques</a>
+    </nav>
+    
+    <div class="container">
+        <h1>Liste des pays</h1>
+        
+        <form method="get">
+            <input type="text" name="search" placeholder="Chercher un pays..." value="{{ search|default:'' }}">
+            
+            <select name="region">
+                <option value="">Toutes les régions</option>
+                {% for r in regions %}
+                <option value="{{ r }}" {% if r == region %}selected{% endif %}>{{ r }}</option>
+                {% endfor %}
+            </select>
+            
+            <button type="submit">Filtrer</button>
+            <a href="/countries/" style="margin-left: 10px;">Réinitialiser</a>
+        </form>
+        
+        <div class="info-box">
+            <strong>Total :</strong> {{ page_obj.paginator.count }} pays
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Drapeau</th>
+                    <th>Nom</th>
+                    <th>Code</th>
+                    <th>Capitale</th>
+                    <th>Région</th>
+                    <th>Population</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for country in page_obj %}
+                <tr>
+                    <td><img src="{{ country.flag }}" width="50"></td>
+                    <td><a href="/countries/{{ country.cca3 }}/">{{ country.name }}</a></td>
+                    <td>{{ country.cca3 }}</td>
+                    <td>{{ country.capital|default:"—" }}</td>
+                    <td>{{ country.region }}</td>
+                    <td>{{ country.population }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <div class="pagination">
+            <p>Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}</p>
+            
+            {% if page_obj.has_previous %}
+                <a href="?page=1{% if region %}&region={{ region }}{% endif %}{% if search %}&search={{ search }}{% endif %}">⏮️ Première</a>
+                <a href="?page={{ page_obj.previous_page_number }}{% if region %}&region={{ region }}{% endif %}{% if search %}&search={{ search }}{% endif %}">◀️ Précédente</a>
+            {% endif %}
+            
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}{% if region %}&region={{ region }}{% endif %}{% if search %}&search={{ search }}{% endif %}">Suivante ▶️</a>
+                <a href="?page={{ page_obj.paginator.num_pages }}{% if region %}&region={{ region }}{% endif %}{% if search %}&search={{ search }}{% endif %}">Dernière ⏭️</a>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

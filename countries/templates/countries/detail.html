@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ country.name }}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'countries/style.css' %}">
+</head>
+<body>
+    <nav>
+        <a href="/countries/">Pays</a>
+        <a href="/stats/">Statistiques</a>
+    </nav>
+    
+    <div class="container">
+        <h1>{{ country.name }}</h1>
+        
+        <img src="{{ country.flag }}" width="250" style="margin: 20px 0;">
+        
+        <div class="detail-info">
+            <h2> Informations générales</h2>
+            <ul>
+                <li><strong>Code :</strong> {{ country.cca3 }} ({{ country.cca2 }})</li>
+                <li><strong>Capitale :</strong> {{ country.capital|default:"Non renseignée" }}</li>
+                <li><strong>Région :</strong> {{ country.region }}</li>
+                <li><strong>Sous-région :</strong> {{ country.subregion|default:"—" }}</li>
+                <li><strong>Population :</strong> {{ country.population }} habitants</li>
+                <li><strong>Superficie :</strong> {% if country.area %}{{ country.area }} km²{% else %}Non renseignée{% endif %}</li>
+            </ul>
+            
+            {% if country.currencies %}
+            <h3> Monnaies</h3>
+            <ul>
+                {% for code, info in country.currencies.items %}
+                <li>{{ info.name }} ({{ info.symbol|default:code }})</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+        
+        <div style="margin-top: 20px;">
+            <a href="/countries/" style="padding: 10px 15px; background: #3498db; color: white; border-radius: 4px; display: inline-block;">⬅️ Retour à la liste</a>
+        </div>
+    </div>
+</body>
+</html>

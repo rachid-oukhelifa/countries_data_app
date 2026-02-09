@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Statistiques</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'countries/style.css' %}">
+</head>
+<body>
+    <nav>
+        <a href="/countries/"> Pays</a>
+        <a href="/stats/"> Statistiques</a>
+    </nav>
+    
+    <div class="container">
+        <h1>Statistiques mondiales</h1>
+        
+        <div class="info-box">
+            <strong>Nombre total de pays :</strong> {{ total }}
+        </div>
+        
+        <h2> Top 10 - Population</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Rang</th>
+                    <th>Pays</th>
+                    <th>Population</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for country in top_pop %}
+                <tr>
+                    <td><strong>{{ forloop.counter }}</strong></td>
+                    <td>{{ country.name }}</td>
+                    <td>{{ country.population }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <h2> Top 10 - Superficie</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Rang</th>
+                    <th>Pays</th>
+                    <th>Superficie (km²)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for country in top_area %}
+                <tr>
+                    <td><strong>{{ forloop.counter }}</strong></td>
+                    <td>{{ country.name }}</td>
+                    <td>{{ country.area }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <h2> Répartition par région</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Région</th>
+                    <th>Nombre de pays</th>
+                    <th>Population totale</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in regions %}
+                <tr>
+                    <td><strong>{{ r.region|default:"Non renseignée" }}</strong></td>
+                    <td>{{ r.nb }}</td>
+                    <td>{{ r.pop }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
